@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandbox Analyzer — نسخهٔ حرفه‌ای</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6a4fff);display:flex;align-items:center;justify-content:center;font-weight:800">SA</div>
+    <div>
+      <h1>Sandbox Analyzer — نسخهٔ حرفه‌ای</h1>
+      <div style="color:var(--muted);font-size:13px">تحلیل استاتیک، شبیه‌سازی رفتار و گزارش گرافیکی — کاملاً ایمن</div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- بخش آپلود و خلاصه فایل -->
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">
+        آپلود فایل برای آنالیز
+        <span class="help-icon" title="اینجا فایل خود را انتخاب و ارسال می‌کنید. فایل اجرا نمی‌شود و فقط تحلیل می‌شود.">?</span>
+      </div>
+      <form id="uploadForm">
+        <input id="fileInput" type="file" name="file"><br>
+        <div class="controls">
+          <button type="submit">شروع آنالیز</button>
+          <button id="resetBtn" type="button" class="muted">ریست</button>
+        </div>
+      </form>
+
+      <div style="margin-top:12px">
+        <div class="summary" id="summary">
+          <div class="kv"><div>نام فایل</div><div class="big-number" id="fname"></div><span class="help-icon" title="نام فایل انتخاب شده برای تحلیل نمایش داده می‌شود.">?</span></div>
+          <div class="kv"><div>حجم</div><div id="fsize"></div><span class="help-icon" title="حجم فایل به کیلوبایت نمایش داده می‌شود.">?</span></div>
+          <div class="kv"><div>SHA256</div><div id="sha256" style="font-size:11px;word-break:break-all"></div><span class="help-icon" title="مقدار هش SHA256 فایل که برای تشخیص تغییرات و صحت فایل استفاده می‌شود.">?</span></div>
+          <div class="kv"><div>نوع محتوا</div><div id="ftype"></div><span class="help-icon" title="نوع فایل مانند PE ویندوز یا ELF لینوکس نمایش داده می‌شود.">?</span></div>
+          <div class="kv"><div>انتروپی</div><div id="entropy"></div><span class="help-icon" title="میزان تصادفی بودن محتوای فایل. مقدار بالای انتروپی معمولاً نشان‌دهنده کد مخرب است.">?</span></div>
+          <div class="kv"><div>شاخص‌های مشکوک</div><div id="suspcount">0</div><span class="help-icon" title="تعداد کلمات کلیدی مشکوک که ممکن است رفتار خطرناک نشان دهند.">?</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <div style="font-weight:700;margin-bottom:6px">
+          Timeline رفتاری (شبیه‌سازی)
+          <span class="help-icon" title="نمایش شبیه‌سازی شده از رفتار فایل به صورت رویدادهای زمانی. رنگ‌ها نشان‌دهنده شدت رویداد هستند: سبز کم خطر، زرد متوسط، قرمز بالا.">?</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+        <div style="margin-top:8px;display:flex;gap:6px">
+          <button id="downloadJson" class="muted">دانلود گزارش JSON</button>
+          <button id="openReport" class="muted">باز کردن گزارش در پنجرهٔ جدید</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- بخش نمایشی گرافیکی -->
+    <div class="card">
+      <div id="visual">
+        <canvas id="canvas"></canvas>
+        <span class="help-icon" title="نمایش گرافیکی شبیه‌سازی رفت و آمد پکت‌ها بین Client، Gateway و Server. هر دایره کوچک یک پکت است و سرعت و رنگ آن بر اساس شاخص‌های مشکوک تغییر می‌کند.">?</span>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <div style="flex:1">
+          <div style="font-weight:700">
+            Extracted Strings (نمونه)
+            <span class="help-icon" title="رشته‌های قابل خواندن داخل فایل استخراج شده و به شما نشان داده می‌شود.">?</span>
+          </div>
+          <pre id="strings" style="height:120px;overflow:auto;background:transparent;color:#cfeefc;padding:8px;border-radius:8px"></pre>
+        </div>
+        <div style="width:180px">
+          <div style="font-weight:700">
+            Quick Indicators
+            <span class="help-icon" title="نمایش شاخص‌های سریع مانند اینکه فایل PE یا ELF است و تعداد کلمات مشکوک.">?</span>
+          </div>
+          <div class="kv"><div>Has PE</div><div id="hasPE">—</div></div>
+          <div class="kv"><div>Has ELF</div><div id="hasELF">—</div></div>
+          <div class="kv"><div>Suspect keywords</div><div id="keywordsCount">0</div></div>
+          <div class="kv"><div>Section entropy</div><div id="highEntropy">—</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>مهندس مهدی زبردست برزین — Sandbox Analyzer • تحلیل استاتیک و شبیه‌سازی</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
