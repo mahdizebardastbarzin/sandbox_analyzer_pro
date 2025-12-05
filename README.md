@@ -1,8 +1,7 @@
 
 # 🛡️ Sandbox Analyzer Pro
 
-![📸 Preview Screenshot](لینک-اسکرین‌شات-اینجا)
-> جایگزین کن با لینک تصویر پیش‌نمایش واقعی پروژه
+![📸 Preview Screenshot](https://github.com/mahdizebardastbarzin/sandbox_analyzer_pro/blob/main/sandbox_analyzer_pro.jpg)
 
 ## 🇺🇸 English Description
 A professional, multi-file sandbox analyzer that **simulates and visualizes file behavior safely**. Generates a detailed report of suspicious content, entropy analysis, extracted strings, and behavioral timeline.
@@ -180,3 +179,4 @@ Unauthorized file analysis on real systems may be **illegal**. Use only in contr
 ### فارسی
 * فایل شناسایی نشد → مسیر و DEVICE_ID را بررسی کنید
 * خطای اتصال → اینترنت، فایروال یا وابستگی‌ها را بررسی کنید
+
